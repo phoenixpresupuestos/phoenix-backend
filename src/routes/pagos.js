@@ -65,6 +65,10 @@ router.post('/checkout', autenticar, async (req, res) => {
     const sessionParams = {
       payment_method_types: ['card'],
       customer_email:       usuario.email,
+      // IVA automático + datos fiscales del cliente (dirección y NIF/CIF)
+      automatic_tax:              { enabled: true },
+      billing_address_collection: 'required',
+      tax_id_collection:          { enabled: true },
       metadata: {
         usuario_id: String(req.usuario.id),
         paquete,
@@ -77,6 +81,9 @@ router.post('/checkout', autenticar, async (req, res) => {
     if (pkg.modo === 'payment') {
       sessionParams.mode = 'payment';
       sessionParams.line_items = [{ price: pkg.precio_id, quantity: 1 }];
+      // Factura con IVA para el pago único
+      sessionParams.customer_creation = 'always';
+      sessionParams.invoice_creation  = { enabled: true };
       sessionParams.expires_at = Math.floor(Date.now() / 1000) + 1800; // 30 min
       sessionParams.payment_intent_data = {
         metadata: { usuario_id: String(req.usuario.id), paquete },
