@@ -77,6 +77,7 @@ app.use('/pagos',        require('./routes/pagos'));
 app.use('/presupuestos', require('./routes/presupuestos'));
 app.use('/verificaciones', require('./routes/verificaciones'));
 app.use('/compraventa', require('./routes/compraventa'));
+app.use('/soleamiento', require('./routes/soleamiento'));
 
 // ─────────────────────────────────────────
 // Health check
